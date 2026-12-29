@@ -82,6 +82,15 @@ export default function Page(){
 <section id="home">
   <h2>Can’t travel? Watch from home</h2>
   <p className="sub">These are real cameras under the aurora. The hours are when each sky is usually darkest and best placed over the next 24 hours, in your time.</p>
+  <figure id="kiruna" hidden>
+    <img id="kirunaPic" alt="Whole-sky camera picture from Kiruna, Sweden" width="760" height="760" />
+    <figcaption>
+      <h3>The real sky over Kiruna, Sweden</h3>
+      <p className="t" id="kirunaTime"></p>
+      <p>The circle is the whole sky, from horizon to horizon. North is at the top and east is on the left, as if you were lying on your back. Aurora shows as green bands or patches. On a cloudy night you see only grey or yellow cloud.</p>
+      <p className="fine">Data from <a href="https://www.irf.se/en/forskning/kago/firmamentkamera/" target="_blank" rel="noopener">Kiruna allsky camera</a> provided by Kiruna Atmospheric and Geophysical Observatory at Swedish Institute of Space Physics under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The picture is made smaller here.</p>
+    </figcaption>
+  </figure>
   <ul id="cams"></ul>
   <p className="fine">Other people run these cameras, so one can be offline, cloudy or switched off for summer.</p>
 </section>

@@ -40,4 +40,5 @@ Visits are counted with Vercel Web Analytics. Turn it on in the project's Analyt
 
 - Open-Meteo is free for non-commercial use, up to 10,000 calls a day. The server fetches cloud for the 12 places once for everyone, and towns within about 10 km share an answer.
 - GeoNames and Open-Meteo are CC BY 4.0, so keep the credits in the footer.
+- The Kiruna camera picture (`app/api/kiruna`) is CC BY 4.0. Keep its credit beside it, and keep the 5-minute shared copy, because the institute can block heavy use. The other cameras are links only: their owners have not given permission to show pictures.
 - The Familjen Grotesk font is under the Open Font License (`app/fonts/OFL.txt`).

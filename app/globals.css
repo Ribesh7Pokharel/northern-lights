@@ -89,6 +89,9 @@ form .ghost{background:none;color:var(--ink);border-color:#58807f;font-weight:40
 .months{margin-top:26px;grid-column:1/-1}.months h4{margin:0 0 10px;font-size:16px;font-weight:600}
 .months ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
 .months li{text-align:center;font-size:14px;color:#c0d5d4}.months div{height:72px;display:flex;align-items:flex-end;border-bottom:1px solid #58807f;margin-bottom:4px}.months div i{display:block;width:100%;max-width:44px;margin:auto auto 0;border-radius:4px 4px 0 0;background:var(--c3)}.months .top{color:var(--ink);font-weight:700}.months .top i{background:var(--c4)}
+#kiruna{margin:34px auto 44px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:24px 48px;align-items:center}#kiruna[hidden]{display:none}
+#kiruna img{display:block;width:100%;height:auto;border-radius:8px;background:#000}#kiruna h3{margin:0 0 6px}#kiruna p{margin:0 0 12px;max-width:56ch}#kiruna .t{font-weight:600;color:var(--mint);font-variant-numeric:tabular-nums}#home #kiruna .fine{margin-inline:0}
+@media(max-width:760px){#kiruna{grid-template-columns:1fr}}
 #cams{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 48px}
 #cams li{border-top:1px solid var(--line);padding:18px 0 22px;display:grid;gap:4px;align-content:start}
 #cams a{font-size:21px;font-weight:600;min-height:32px;justify-self:start}#cams .t{font-weight:600;color:var(--mint);font-variant-numeric:tabular-nums}#cams small{font-size:15px;color:var(--soft)}
