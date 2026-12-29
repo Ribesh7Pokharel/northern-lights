@@ -1,5 +1,6 @@
 import localFont from 'next/font/local';
 import './globals.css';
+import Visits from './visits.js';
 import {SITE} from '../lib/site.js';
 
 const font=localFont({src:'./fonts/familjen-grotesk.ttf',weight:'400 700',variable:'--font'});
@@ -14,5 +15,5 @@ export const metadata={
 export const viewport={themeColor:'#07131a',colorScheme:'dark'};
 
 export default function Layout({children}){
-  return <html lang="en" className={font.variable} data-scroll-behavior="smooth"><body>{children}</body></html>;
+  return <html lang="en" className={font.variable} data-scroll-behavior="smooth"><body>{children}<Visits /></body></html>;
 }

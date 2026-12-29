@@ -15,6 +15,8 @@ Push the repository to GitHub and import it in Vercel or Netlify. No settings or
 
 When you have your own domain, set the environment variable `SITE_URL` to it, such as `https://example.com`, and deploy again. The sitemap, preview images and Google links use it. Then add `https://example.com/sitemap.xml` in Google Search Console.
 
+Visits are counted with Vercel Web Analytics. Turn it on in the project's Analytics tab, then deploy once more. On another host, remove `app/visits.js` and its line in `app/layout.js`.
+
 ## Files
 
 - `app/page.js`, `app/globals.css`: the page's text and look
