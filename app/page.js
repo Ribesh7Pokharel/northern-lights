@@ -26,6 +26,7 @@ export default function Page(){
 
   <div id="dock">
     <p id="desc"></p>
+    <div id="kind"><span id="drawn" role="status">Loading live data…</span><button id="mode" className="link" hidden></button><a id="cam" target="_blank" rel="noopener" hidden></a></div>
     <div id="compass" aria-hidden="true"><div></div></div>
     <div className="row">
       <div className="group extra" role="group" aria-label="Look around">
@@ -91,7 +92,7 @@ export default function Page(){
   <div className="cols">
     <p>The best place is a score. It multiplies darkness, position under the aurora, clear sky, closeness to magnetic midnight and moonlight. Sun and moon are calculated for the exact date and time.</p>
     <p>Kp measures how disturbed the Earth’s magnetic field is, from 0 to 9. The aurora’s edge sits near 66° magnetic latitude at Kp 0 and moves about 2° closer to the equator with each step. The Kp a town needs is an estimate from that rule.</p>
-    <p>The sky is a drawing. Its shape and colour follow the calendar, and its light, moon and direction follow the real sky. It always shows a good, clear night, so it is not a forecast. The star pattern is invented.</p>
+    <p>The sky is a drawing. Its shape and colour follow the calendar, and its light, moon and direction follow the real sky. When there is a forecast, its brightness follows NOAA’s aurora figures and its cloud follows Open-Meteo. Otherwise, and in the tour, it shows a good, clear night. The curtains and stars are invented, so it is not a photo.</p>
   </div>
   <Credits />
 </footer>

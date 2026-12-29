@@ -27,6 +27,7 @@ Visits are counted with Vercel Web Analytics. Turn it on in the project's Analyt
 - `lib/towns.json`: the towns that have a page, chosen by `tools/build-towns.js`
 - `lib/card.js`: the preview image for shared links
 - `lib/page.js`: controls, chart, town search and answers (browser only)
+- `lib/scene.js`: what the sky should show for a place, a time and the live conditions
 - `lib/sky.js`: the WebGL sky (browser only)
 - `lib/aurora.js`: scoring, best hours and verdicts (shared)
 - `lib/astro.js`: sun, moon and magnetic latitude (shared)
