@@ -1,0 +1,100 @@
+import Live from './live.js';
+
+export default function Page(){
+  return <>
+<a className="skip" href="#town">Skip to your own town</a>
+
+<main>
+<section id="hero" aria-label="The sky">
+  <canvas id="sky" tabIndex={0} role="img" aria-label="A moving aurora over a lake. Use the arrow keys to look around and plus or minus to zoom." aria-describedby="desc"></canvas>
+  <div className="shade" aria-hidden="true"></div>
+  <header>
+    <a className="brand" href="#hero">Northern lights tonight</a>
+    <nav><a href="#when">Compare places</a><a href="#town">Your town</a><a href="#home">Watch from home</a></nav>
+  </header>
+
+  <div id="verdict">
+    <p id="lead" className="lead">Working out the best place</p>
+    <h1 id="place">&nbsp;</h1>
+    <p id="call"></p>
+    <dl id="hours"></dl>
+    <p id="facts"></p>
+    <p id="tip"></p>
+    <button id="tobest" className="link" hidden></button>
+  </div>
+
+  <div id="dock">
+    <p id="desc"></p>
+    <div id="compass" aria-hidden="true"><div></div></div>
+    <div className="row">
+      <div className="group extra" role="group" aria-label="Look around">
+        <button data-look="left" aria-label="Look left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button data-look="right" aria-label="Look right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button data-look="up" aria-label="Look up"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+        <button data-look="down" aria-label="Look down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+        <button data-look="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button data-look="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      </div>
+      <div className="group">
+        <button id="pause" className="extra">Pause</button>
+        <button id="sound" className="extra" aria-pressed="false">Wind sound</button>
+        <button id="tour" aria-pressed="false">Tour all 12</button>
+        <button id="only" aria-pressed="false">Just the sky</button>
+        <button id="more" aria-expanded="false" aria-controls="dock">Controls</button>
+      </div>
+    </div>
+    <div className="sliders">
+      <label htmlFor="day"><span>Day</span><output id="dayOut" htmlFor="day"></output><input id="day" type="range" min="1" max="365" step="1" /></label>
+      <label htmlFor="hour"><span>Hour, your time</span><output id="hourOut" htmlFor="hour"></output><input id="hour" type="range" min="0" max="1435" step="5" /></label>
+      <button id="now">Back to now</button>
+    </div>
+    <div className="foot"><p id="status" role="status">Loading live aurora and cloud data…</p></div>
+  </div>
+</section>
+
+<section id="when">
+  <h2>When each place is at its best</h2>
+  <p className="sub" id="chartsub"></p>
+  <div id="chart"></div>
+  <div className="key"><span><i className="k0"></i>Too bright</span><span><i className="k1"></i>Dark, poor chance</span><span><i className="k2"></i>Fair</span><span><i className="k3"></i>Good</span><span><i className="k4"></i>Very good</span></div>
+  <p className="fine" id="chartnote"></p>
+</section>
+
+<section id="town">
+  <div className="ask">
+    <h2>Can you see it from your town?</h2>
+    <p className="sub">Search any town or suburb, or type coordinates such as 27.78, 85.36.</p>
+    <form id="find" role="search">
+      <div className="combo">
+        <input id="q" type="text" role="combobox" aria-label="Town, suburb or coordinates" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autoComplete="off" spellCheck={false} placeholder="Try Wollert, Inverness or Duluth" />
+        <ul id="list" role="listbox" aria-label="Matching places" hidden></ul>
+      </div>
+      <button type="submit">Check</button>
+      <button type="button" id="locate" className="ghost">Use my location</button>
+    </form>
+    <p id="findmsg" role="status"></p>
+  </div>
+  <div id="answer" aria-live="polite"></div>
+</section>
+
+<section id="home">
+  <h2>Can’t travel? Watch from home</h2>
+  <p className="sub">These are real cameras under the aurora. The hours are when each sky is usually darkest and best placed over the next 24 hours, in your time.</p>
+  <ul id="cams"></ul>
+  <p className="fine">Other people run these cameras, so one can be offline, cloudy or switched off for summer.</p>
+</section>
+</main>
+
+<footer>
+  <h2>How this works</h2>
+  <div className="cols">
+    <p>The best place is a score. It multiplies darkness, position under the aurora, clear sky, closeness to magnetic midnight and moonlight. Sun and moon are calculated for the exact date and time.</p>
+    <p>Kp measures how disturbed the Earth’s magnetic field is, from 0 to 9. The aurora’s edge sits near 66° magnetic latitude at Kp 0 and moves about 2° closer to the equator with each step. The Kp a town needs is an estimate from that rule.</p>
+    <p>The sky is a drawing. Its shape and colour follow the calendar, and its light, moon and direction follow the real sky. It always shows a good, clear night, so it is not a forecast. The star pattern is invented.</p>
+  </div>
+  <p className="fine">Aurora activity: <a href="https://www.swpc.noaa.gov/">NOAA Space Weather Prediction Center</a>. Cloud: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), with typical values from ERA5, 2016–2025. Towns: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Magnetic field: IGRF-14.</p>
+</footer>
+<div id="tipbox" hidden />
+<Live />
+  </>;
+}

@@ -1,10 +1,10 @@
-"""Builds site/places/ from GeoNames (CC BY 4.0).
+"""Builds public/places/ from GeoNames (CC BY 4.0).
 Usage: python3 build-places.py FOLDER_WITH_GEONAMES_FILES
 Needs cities500.txt and admin1CodesASCII.txt from https://download.geonames.org/export/dump/"""
 import sys, json, re, unicodedata, pathlib
-src = pathlib.Path(sys.argv[1]); out = pathlib.Path(__file__).resolve().parent.parent / 'site/places'
+src = pathlib.Path(sys.argv[1]); out = pathlib.Path(__file__).resolve().parent.parent / 'public/places'
 SPECIAL = str.maketrans({'ø':'o','ł':'l','đ':'d','ð':'d','þ':'th','ß':'ss','æ':'ae','œ':'oe','ı':'i'})
-def norm(s):  # must match norm() in app.js
+def norm(s):  # must match norm() in lib/page.js
     s = unicodedata.normalize('NFD', s.lower().translate(SPECIAL))
     return re.sub(r'[^a-z0-9]+', ' ', ''.join(c for c in s if not unicodedata.combining(c))).strip()
 admin = {l.split('\t')[0]: l.split('\t')[1] for l in open(src/'admin1CodesASCII.txt', encoding='utf8')}

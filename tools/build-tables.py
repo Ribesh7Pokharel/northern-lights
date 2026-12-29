@@ -1,4 +1,4 @@
-"""Prints the two tables at the top of site/data.js.
+"""Prints the two tables at the top of lib/data.js.
 Usage: python3 build-tables.py igrf14coeffs.txt cloud.json
 igrf14coeffs.txt: https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt
 cloud.json: Open-Meteo archive, daily cloud_cover_mean 2016-2025, for the 12 places in order."""
@@ -45,13 +45,13 @@ def apex_lat(lat, lon):
     return -v if sg > 0 else v   # field points out of the ground in the magnetic south
 if len(sys.argv) > 2:
     rows = [[round(apex_lat(max(-89.9, min(89.9, la)), lo)*10) for lo in range(-180, 180, 10)] for la in range(-90, 91, 5)]
-    print('const MAGLAT=[\n' + ',\n'.join(json.dumps(r, separators=(',', ':')) for r in rows) + '];')
+    print('export const MAGLAT=[\n' + ',\n'.join(json.dumps(r, separators=(',', ':')) for r in rows) + '];')
     out = []
     for p in json.load(open(sys.argv[2])):
         s = [[0, 0] for _ in range(12)]
         for t, v in zip(p['daily']['time'], p['daily']['cloud_cover_mean']):
             if v is not None: m = int(t[5:7])-1; s[m][0] += v; s[m][1] += 1
         out.append([round(a/b) for a, b in s])
-    print('const CLOUD=' + json.dumps(out, separators=(',', ':')) + ';')
+    print('export const CLOUD=' + json.dumps(out, separators=(',', ':')) + ';')
     n01, n11, k11 = g[1,0], g[1,1], h[1,1]
-    print('const DIPOLE=[%.2f,%.2f];' % (math.degrees(math.asin(-n01/math.sqrt(n01**2+n11**2+k11**2))), math.degrees(math.atan2(-k11, -n11))))
+    print('export const DIPOLE=[%.2f,%.2f];' % (math.degrees(math.asin(-n01/math.sqrt(n01**2+n11**2+k11**2))), math.degrees(math.atan2(-k11, -n11))))
