@@ -13,11 +13,17 @@ Then open http://localhost:3000. For the version visitors get: `npm run build`, 
 
 Push the repository to GitHub and import it in Vercel or Netlify. No settings or keys are needed. Then open the site and look for "Using live aurora and cloud data." at the bottom of the first screen.
 
+When you have your own domain, set the environment variable `SITE_URL` to it, such as `https://example.com`, and deploy again. The sitemap, preview images and Google links use it. Then add `https://example.com/sitemap.xml` in Google Search Console.
+
 ## Files
 
 - `app/page.js`, `app/globals.css`: the page's text and look
 - `app/live.js`: starts the browser code
 - `app/api/`: live conditions, cloud for a town, and the backup town search
+- `app/aurora/`: a page for each country and for each of 1,966 towns
+- `lib/town.js`: what a town needs, used by the search and the town pages (shared)
+- `lib/towns.json`: the towns that have a page, chosen by `tools/build-towns.js`
+- `lib/card.js`: the preview image for shared links
 - `lib/page.js`: controls, chart, town search and answers (browser only)
 - `lib/sky.js`: the WebGL sky (browser only)
 - `lib/aurora.js`: scoring, best hours and verdicts (shared)

@@ -1,4 +1,5 @@
 import Live from './live.js';
+import Credits from './credits.js';
 
 export default function Page(){
   return <>
@@ -63,7 +64,7 @@ export default function Page(){
 <section id="town">
   <div className="ask">
     <h2>Can you see it from your town?</h2>
-    <p className="sub">Search any town or suburb, or type coordinates such as 27.78, 85.36.</p>
+    <p className="sub">Search any town or suburb, or type coordinates such as 27.78, 85.36. You can also <a href="/aurora">browse towns by country</a>.</p>
     <form id="find" role="search">
       <div className="combo">
         <input id="q" type="text" role="combobox" aria-label="Town, suburb or coordinates" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autoComplete="off" spellCheck={false} placeholder="Try Wollert, Inverness or Duluth" />
@@ -92,7 +93,7 @@ export default function Page(){
     <p>Kp measures how disturbed the Earth’s magnetic field is, from 0 to 9. The aurora’s edge sits near 66° magnetic latitude at Kp 0 and moves about 2° closer to the equator with each step. The Kp a town needs is an estimate from that rule.</p>
     <p>The sky is a drawing. Its shape and colour follow the calendar, and its light, moon and direction follow the real sky. It always shows a good, clear night, so it is not a forecast. The star pattern is invented.</p>
   </div>
-  <p className="fine">Aurora activity: <a href="https://www.swpc.noaa.gov/">NOAA Space Weather Prediction Center</a>. Cloud: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), with typical values from ERA5, 2016–2025. Towns: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Magnetic field: IGRF-14.</p>
+  <Credits />
 </footer>
 <div id="tipbox" hidden />
 <Live />
