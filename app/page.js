@@ -21,8 +21,10 @@ export default function Page(){
   <div id="verdict">
     <h1 id="lead" className="lead">Where can you see the northern lights tonight?</h1>
     <p id="place" className="wait" role="status">Checking tonight’s sky…</p>
+    <p id="land"></p>
     <p id="call"></p>
     <dl id="hours"></dl>
+    <p id="better" hidden></p>
     <p id="ending" hidden></p>
     <div className="acts"><a id="ask" className="btn main" href="#town">Check your town</a><button id="tobest" hidden></button></div>
     <a id="mytown" href="#town" hidden></a>
@@ -65,7 +67,7 @@ export default function Page(){
 
 <section id="nights">
   <h2>The next three nights</h2>
-  <p className="sub">The best of the 12 places each night. Dates are the evening the night starts there. Pick one to see its sky.</p>
+  <p className="sub">The best of the 12 places each night. Dates are the evening the night starts there, which can be the day before yours. Pick one to see its sky.</p>
   <ul id="nightlist"><li className="wait">Checking the forecast…</li></ul>
 </section>
 
@@ -123,7 +125,7 @@ export default function Page(){
 <dialog id="card" aria-labelledby="cardTitle">
   <h2 id="cardTitle">Your postcard</h2>
   <img id="cardPic" alt="" />
-  <div className="acts"><button id="cardShare" className="main">Share</button><a id="cardSave" className="btn">Save picture</a><button id="cardClose">Close</button></div>
+  <div className="acts"><button id="cardShare" className="main">Share</button><a id="cardSave" className="btn">Save picture</a><button id="cardSky"></button><button id="cardClose">Close</button></div>
 </dialog>
 <div id="tipbox" hidden />
 <Live />
