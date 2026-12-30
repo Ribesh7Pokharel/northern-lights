@@ -22,6 +22,7 @@ export default function Page(){
     <p id="facts"></p>
     <p id="tip"></p>
     <button id="tobest" className="link" hidden></button>
+    <a id="mytown" href="#town" hidden></a>
   </div>
 
   <div id="dock">
@@ -52,6 +53,12 @@ export default function Page(){
     </div>
     <div className="foot"><p id="status" role="status">Loading live aurora and cloud data…</p></div>
   </div>
+</section>
+
+<section id="nights">
+  <h2>The next three nights</h2>
+  <p className="sub">The best of the 12 places each night. Dates are the evening the night starts there. Pick one to see its sky.</p>
+  <ul id="nightlist"></ul>
 </section>
 
 <section id="when">

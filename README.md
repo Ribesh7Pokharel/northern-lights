@@ -13,6 +13,8 @@ A living aurora you can look around in, and where, when and how to see the real 
 - Picks the best of 12 places to watch right now, with a plain rating and the best hours in your own time.
 - Draws a moving sky you can turn and zoom, for any day and hour.
 - Answers "can I see it from my town?" for about 238,000 towns, and has a page for each of 1,966 of them.
+- Shows the best place for each of the next three nights, and three nights for your own town.
+- Remembers your town if you ask it to, in your browser only. No account is needed.
 - Shows the latest real sky picture from Kiruna, Sweden, when it is dark there, and links to six other cameras.
 
 ## How it works
