@@ -1,6 +1,28 @@
 # Northern lights tonight
 
-A living aurora you can look around in, and where, when and how to see the real one. Built with Next.js. The sky is plain WebGL, with no graphics library.
+**Live site: https://northern-lights-azure-tau.vercel.app/**
+
+A living aurora you can look around in, and where, when and how to see the real one.
+
+![The front page: a drawn aurora over a lake, with a rating and the best hours for Fairbanks](docs/screenshot.jpg)
+
+*The sky is a drawing, not a photo. This is its "good night" view. The site opens with the sky as it is now, which is often much fainter.*
+
+## What it does
+
+- Picks the best of 12 places to watch right now, with a plain rating and the best hours in your own time.
+- Draws a moving sky you can turn and zoom, for any day and hour.
+- Answers "can I see it from my town?" for about 238,000 towns, and has a page for each of 1,966 of them.
+- Shows the latest real sky picture from Kiruna, Sweden, when it is dark there, and links to six other cameras.
+
+## How it works
+
+- **The sky** is one WebGL fragment shader, with no graphics library. The sun, moon and stars are placed for the chosen place and time. The aurora's brightness follows NOAA's figures, and its cloud follows the forecast. Its exact shape is invented.
+- **The rating** combines how close the aurora is, cloud, darkness, moonlight and the time of night. Around the current hour, NOAA's live reading limits it, so a weak aurora can't be rated "Good". That reading includes the sky towards the pole, because places like Hobart see the aurora low on the horizon and not overhead.
+- **The data** is fetched by the server and shared by all visitors, so the free sources get few requests. Readings that are too old are fetched again.
+- **When a source fails**, the site uses typical values for the time of year and says so. It never presents a guess as a forecast.
+
+Built with Next.js, React and plain JavaScript. The data comes from NOAA, Open-Meteo, GeoNames and the Swedish Institute of Space Physics.
 
 ## Run it
 
@@ -21,7 +43,7 @@ Visits are counted with Vercel Web Analytics. Turn it on in the project's Analyt
 
 - `app/page.js`, `app/globals.css`: the page's text and look
 - `app/live.js`: starts the browser code
-- `app/api/`: live conditions, cloud for a town, and the backup town search
+- `app/api/`: live conditions, cloud for a town, the Kiruna picture, and the backup town search
 - `app/aurora/`: a page for each country and for each of 1,966 towns
 - `lib/town.js`: what a town needs, used by the search and the town pages (shared)
 - `lib/towns.json`: the towns that have a page, chosen by `tools/build-towns.js`
