@@ -6,7 +6,7 @@ A living aurora you can look around in, and where, when and how to see the real 
 
 ![The front page: a drawn aurora over a lake, with a rating and the best hours for Fairbanks](docs/screenshot.jpg)
 
-*The sky is a drawing, not a photo. This is its "good night" view. The site opens with the sky as it is now, which is often much fainter.*
+*The sky is a drawing, not a photo. This is its "good night" view. The site opens with it and says so, and one button shows the sky as it is now, which is often much fainter.*
 
 ## What it does
 
@@ -15,14 +15,17 @@ A living aurora you can look around in, and where, when and how to see the real 
 - Answers "can I see it from my town?" for about 238,000 towns, and has a page for each of 1,966 of them.
 - Shows the best place for each of the next three nights, and three nights for your own town.
 - Remembers your town if you ask it to, in your browser only. No account is needed.
+- Suggests a camera where it is dark right now when your town has no chance.
+- Makes a postcard of the sky on screen, to share or save.
 - Shows the latest real sky picture from Kiruna, Sweden, when it is dark there, and links to six other cameras.
 
 ## How it works
 
 - **The sky** is one WebGL fragment shader, with no graphics library. The sun, moon and stars are placed for the chosen place and time. The aurora's brightness follows NOAA's figures, and its cloud follows the forecast. Its exact shape is invented.
 - **The rating** combines how close the aurora is, cloud, darkness, moonlight and the time of night. Around the current hour, NOAA's live reading limits it, so a weak aurora can't be rated "Good". That reading includes the sky towards the pole, because places like Hobart see the aurora low on the horizon and not overhead.
-- **The data** is fetched by the server and shared by all visitors, so the free sources get few requests. Readings that are too old are fetched again.
-- **When a source fails**, the site uses typical values for the time of year and says so. It never presents a guess as a forecast.
+- **The data** is fetched by the server and shared by all visitors, so the free sources get few requests. Readings that are too old are fetched again, and the page says how old its data is.
+- **The best hours** come from one calculation, so the top of the page, the chart, the cameras and the nights always agree.
+- **When a source fails**, the site uses typical values for the time of year, says so and offers to try again. It never presents a guess as a forecast.
 
 Built with Next.js, React and plain JavaScript. The data comes from NOAA, Open-Meteo, GeoNames and the Swedish Institute of Space Physics.
 
@@ -35,7 +38,7 @@ Then open http://localhost:3000. For the version visitors get: `npm run build`, 
 
 ## Host it
 
-Push the repository to GitHub and import it in Vercel or Netlify. No settings or keys are needed. Then open the site and look for "Using live aurora and cloud data." at the bottom of the first screen.
+Push the repository to GitHub and import it in Vercel or Netlify. No settings or keys are needed. Then open the site and look for "Live aurora and cloud data." at the bottom of the first screen.
 
 When you have your own domain, set the environment variable `SITE_URL` to it, such as `https://example.com`, and deploy again. The sitemap, preview images and Google links use it. Then add `https://example.com/sitemap.xml` in Google Search Console.
 

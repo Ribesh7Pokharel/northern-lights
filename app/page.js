@@ -120,6 +120,11 @@ export default function Page(){
   </div>
   <Credits />
 </footer>
+<dialog id="card" aria-labelledby="cardTitle">
+  <h2 id="cardTitle">Your postcard</h2>
+  <img id="cardPic" alt="" />
+  <div className="acts"><button id="cardShare" className="main">Share</button><a id="cardSave" className="btn">Save picture</a><button id="cardClose">Close</button></div>
+</dialog>
 <div id="tipbox" hidden />
 <Live />
   </>;
