@@ -11,6 +11,7 @@ export default function Page(){
 <section id="hero" aria-label="The sky">
   <canvas id="sky" tabIndex={0} role="img" aria-label="A moving aurora over a lake. Use the arrow keys to look around and plus or minus to zoom." aria-describedby="desc"></canvas>
   <div className="shade" aria-hidden="true"></div>
+  <p id="hint" role="status"></p>
   <header>
     <a className="brand" href="#hero">Northern lights tonight</a>
     <nav><a href="#when">Compare places</a><a href="#town">Your town</a><a href="#home">Watch from home</a></nav>
@@ -49,7 +50,7 @@ export default function Page(){
         <button id="pause" className="extra">Pause</button>
         <button id="sound" className="extra" aria-pressed="false">Wind sound</button>
         <button id="tour" aria-pressed="false">Tour all 12</button>
-        <button id="only" aria-pressed="false">Just the sky</button>
+        <button id="only">Just the sky</button>
         <button id="more" aria-expanded="false" aria-controls="dock">Time and view</button>
       </div>
     </div>

@@ -7,7 +7,7 @@ h1,h2{font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,44px)}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .sub{color:var(--soft);max-width:62ch;margin-top:12px;font-size:17px}
 .fine{color:var(--soft);font-size:14px;max-width:90ch}
 .skip{position:absolute;left:-999px;z-index:9;background:var(--ink);color:var(--deep);padding:12px}.skip:focus{left:8px;top:8px}
@@ -20,12 +20,14 @@ button.link{background:none;border:0;padding:0;text-decoration:underline;text-un
 #hero{position:relative;height:100vh;height:100svh;min-height:660px;max-height:1300px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(#07131a,#0d2a33 55%,#164a48 68%,#06141a 70%)}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #sky:active{cursor:grabbing}#sky:focus-visible{outline-offset:-4px}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(4,12,17,.5),transparent 22%),linear-gradient(0deg,rgba(4,12,17,.85),rgba(4,12,17,.42) 22%,transparent 38%),radial-gradient(90% 70% at 0 32%,rgba(4,12,17,.5),transparent 70%);transition:opacity .5s}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(4,12,17,.66),rgba(4,12,17,.62) 100px,transparent 190px),linear-gradient(0deg,rgba(4,12,17,.85),rgba(4,12,17,.5) 22%,transparent 38%);transition:opacity .5s}
 #hero header,#verdict,#dock{position:relative;padding-inline:var(--pad);pointer-events:none}
 header>*,header a,#verdict button,#mytown,#dock button,#dock label{pointer-events:auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:10px}
 header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}header a:hover{text-decoration:underline}
 .brand{font-weight:600;font-size:18px}nav{display:flex;gap:24px;font-size:15px}
+/* A soft shadow behind the words keeps them readable over the brightest sky. */
+#verdict{isolation:isolate}#verdict::before{content:'';position:absolute;z-index:-1;inset:-34px 0;background:linear-gradient(90deg,rgba(4,12,17,.66) 50%,transparent);mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent)}
 #verdict{margin-top:clamp(0px,1.5vh,20px);max-width:calc(540px + 2*var(--pad));text-shadow:0 1px 14px rgba(3,10,14,.65)}
 .lead{font-size:18px}
 h1,#place{font-size:clamp(42px,7vw,84px);margin:2px 0 10px}#place{font-weight:600;line-height:1.05;letter-spacing:-.02em}
@@ -57,7 +59,8 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--ink);border:0}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:0}
 #status{font-size:14px;color:var(--soft)}.foot{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between}
-.bare #verdict,.bare .shade,.bare #desc,.bare #kind,.bare .sliders,.bare .foot,.bare nav{opacity:0;visibility:hidden}
+#hero header,#verdict,#kind,#dock{transition:opacity .5s}#hero.bare header,.bare #verdict,.bare #kind,.bare #dock,.bare .shade{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#hint{position:absolute;z-index:1;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;font-size:15px;padding:10px 18px;border-radius:22px;background:rgba(4,12,17,.8);pointer-events:none}#hint:empty{display:none}
 
 #when,#town,#home,#nights,footer{padding:clamp(48px,8vw,104px) var(--pad)}
 #when>*,#town>*,#home>*,#nights>*,footer>*{max-width:1240px;margin-inline:auto}
@@ -143,4 +146,5 @@ footer{background:var(--deep)}footer h2{font-size:26px}
  .axis{display:block}.axis span{display:none}
 }
 @media(max-height:760px) and (min-width:701px){#verdict{margin-top:0}h1,#place{font-size:52px}}
+@media(pointer:coarse){input[type=range]{height:44px}.place button,#cams a,#nightlist button,button.link,.towns a,.crumbs a{min-height:44px}#cams a,.towns a,.crumbs a{display:inline-flex;align-items:center}.towns a{display:flex}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
