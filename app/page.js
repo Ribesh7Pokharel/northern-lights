@@ -17,10 +17,11 @@ export default function Page(){
   </header>
 
   <div id="verdict">
-    <p id="lead" className="lead">Working out the best place</p>
-    <h1 id="place">&nbsp;</h1>
+    <h1 id="lead" className="lead">Where can you see the northern lights tonight?</h1>
+    <p id="place" className="wait" role="status">Checking tonight’s sky…</p>
     <p id="call"></p>
     <dl id="hours"></dl>
+    <p id="ending" hidden></p>
     <p id="facts"></p>
     <p id="tip"></p>
     <button id="tobest" className="link" hidden></button>
@@ -53,20 +54,20 @@ export default function Page(){
       <label htmlFor="hour"><span>Hour, your time</span><output id="hourOut" htmlFor="hour"></output><input id="hour" type="range" min="0" max="1435" step="5" /></label>
       <button id="now">Back to now</button>
     </div>
-    <div className="foot"><p id="status" role="status">Loading live aurora and cloud data…</p></div>
+    <div className="foot"><p id="status">Loading live aurora and cloud data…</p><button id="retry" className="link" hidden>Try again</button></div>
   </div>
 </section>
 
 <section id="nights">
   <h2>The next three nights</h2>
   <p className="sub">The best of the 12 places each night. Dates are the evening the night starts there. Pick one to see its sky.</p>
-  <ul id="nightlist"></ul>
+  <ul id="nightlist"><li className="wait">Checking the forecast…</li></ul>
 </section>
 
 <section id="when">
   <h2>When each place is at its best</h2>
   <p className="sub" id="chartsub"></p>
-  <div id="chart"></div>
+  <div id="chart"><p className="wait">Checking the forecast…</p></div>
   <div className="key"><span><i className="k0"></i>Too bright</span><span><i className="k1"></i>Dark, poor chance</span><span><i className="k2"></i>Fair</span><span><i className="k3"></i>Good</span><span><i className="k4"></i>Very good</span></div>
   <p className="fine" id="chartnote"></p>
 </section>
@@ -90,7 +91,7 @@ export default function Page(){
 
 <section id="home">
   <h2>Can’t travel? Watch from home</h2>
-  <p className="sub">These are real cameras under the aurora. The hours are when each sky is usually darkest and best placed over the next 24 hours, in your time.</p>
+  <p className="sub">These are real cameras under the aurora. The hours are the best ones of the night there, in your time.</p>
   <figure id="kiruna" hidden>
     <img id="kirunaPic" alt="Whole-sky camera picture from Kiruna, Sweden" width="760" height="760" />
     <figcaption>
@@ -100,7 +101,7 @@ export default function Page(){
       <p className="fine">Data from <a href="https://www.irf.se/en/forskning/kago/firmamentkamera/" target="_blank" rel="noopener">Kiruna allsky camera</a> provided by Kiruna Atmospheric and Geophysical Observatory at Swedish Institute of Space Physics under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The picture is made smaller here.</p>
     </figcaption>
   </figure>
-  <ul id="cams"></ul>
+  <ul id="cams"><li className="wait">Checking which skies are dark…</li></ul>
   <p className="fine">Other people run these cameras, so one can be offline, cloudy or switched off for summer.</p>
 </section>
 </main>
