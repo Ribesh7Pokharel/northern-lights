@@ -15,6 +15,7 @@ export default function Page(){
     <a className="brand" href="#hero">Northern lights tonight</a>
     <nav><a href="#when">Compare places</a><a href="#town">Your town</a><a href="#home">Watch from home</a></nav>
   </header>
+  <div id="kind"><span id="drawn" role="status">A drawing of a good, clear night</span><button id="mode" className="link" hidden></button></div>
 
   <div id="verdict">
     <h1 id="lead" className="lead">Where can you see the northern lights tonight?</h1>
@@ -22,15 +23,18 @@ export default function Page(){
     <p id="call"></p>
     <dl id="hours"></dl>
     <p id="ending" hidden></p>
-    <p id="facts"></p>
-    <p id="tip"></p>
-    <button id="tobest" className="link" hidden></button>
+    <div className="acts"><a id="ask" className="btn main" href="#town">Check your town</a><button id="tobest" hidden></button></div>
     <a id="mytown" href="#town" hidden></a>
+    <details id="why" hidden>
+      <summary>Why this place?</summary>
+      <p id="facts"></p>
+      <p id="tip"></p>
+      <a id="cam" target="_blank" rel="noopener" hidden></a>
+    </details>
   </div>
 
   <div id="dock">
-    <p id="desc"></p>
-    <div id="kind"><span id="drawn" role="status">Loading live data…</span><button id="mode" className="link" hidden></button><a id="cam" target="_blank" rel="noopener" hidden></a></div>
+    <p id="desc" hidden></p>
     <div id="compass" aria-hidden="true"><div></div></div>
     <div className="row">
       <div className="group extra" role="group" aria-label="Look around">
@@ -46,7 +50,7 @@ export default function Page(){
         <button id="sound" className="extra" aria-pressed="false">Wind sound</button>
         <button id="tour" aria-pressed="false">Tour all 12</button>
         <button id="only" aria-pressed="false">Just the sky</button>
-        <button id="more" aria-expanded="false" aria-controls="dock">Controls</button>
+        <button id="more" aria-expanded="false" aria-controls="dock">Time and view</button>
       </div>
     </div>
     <div className="sliders">
@@ -111,7 +115,7 @@ export default function Page(){
   <div className="cols">
     <p>The best place is a score. It multiplies darkness, position under the aurora, clear sky, closeness to magnetic midnight and moonlight. Sun and moon are calculated for the exact date and time.</p>
     <p>Kp measures how disturbed the Earth’s magnetic field is, from 0 to 9. The aurora’s edge sits near 66° magnetic latitude at Kp 0 and moves about 2° closer to the equator with each step. The Kp a town needs is an estimate from that rule.</p>
-    <p>The sky is a drawing. Its shape and colour follow the calendar, and its light, moon and direction follow the real sky. When there is a forecast, its brightness follows NOAA’s aurora figures and its cloud follows Open-Meteo. Otherwise, and in the tour, it shows a good, clear night. The curtains and stars are invented, so it is not a photo.</p>
+    <p>The sky is a drawing. Its shape and colour follow the calendar, and its light, moon and direction follow the real sky. It opens on a good, clear night, unless the aurora is strong right now. Press “See it as it is now” and its brightness follows NOAA’s aurora figures and its cloud follows Open-Meteo. The curtains and stars are invented, so it is not a photo.</p>
   </div>
   <Credits />
 </footer>
