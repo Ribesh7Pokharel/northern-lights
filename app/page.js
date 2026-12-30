@@ -1,6 +1,8 @@
 import Live from './live.js';
 import Credits from './credits.js';
 
+export const metadata={alternates:{canonical:'/'}};
+
 export default function Page(){
   return <>
 <a className="skip" href="#town">Skip to your own town</a>
