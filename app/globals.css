@@ -60,7 +60,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #nights{padding-bottom:0}#nightlist{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px}
 #nightlist li{border-top:1px solid var(--line);padding:16px 0 24px;display:grid;gap:4px;align-content:start}#nightlist h3{font-size:16px;font-weight:400;color:var(--soft)}
 #nightlist button{justify-self:start;font-size:26px;font-weight:600;line-height:1.2}#nightlist .t{font-weight:600;color:var(--mint);font-variant-numeric:tabular-nums}#nightlist small{font-size:15px;color:var(--soft)}
-#answer .week{margin:6px 0 18px;border-bottom:1px solid #3a6265}#answer .week li{border-top:1px solid #3a6265;padding:10px 0;display:grid;grid-template-columns:104px 1fr;gap:2px 14px}#answer .week b{font-weight:600}#answer .week small{grid-column:2;font-size:14px;color:#c0d5d4}
+.week{margin:6px 0 18px;border-bottom:1px solid #3a6265}.week li{border-top:1px solid #3a6265;padding:10px 0;display:grid;grid-template-columns:104px 1fr;gap:2px 14px}.week b{font-weight:600}.week small{grid-column:2;font-size:14px;color:#c0d5d4}
 #chart{margin-top:28px;position:relative}
 .place{display:grid;grid-template-columns:150px 1fr 128px;gap:14px;align-items:center;min-height:44px}
 .place button{background:none;border:0;padding:0;text-align:left;border-radius:4px;font-size:16px}.place button:hover{text-decoration:underline}
@@ -115,7 +115,7 @@ footer{background:var(--deep)}footer h2{font-size:26px}
 .crumbs{padding-top:18px;font-size:15px;color:var(--soft)}.crumbs a{display:inline-block;padding:6px 0}
 .townpage section:not(.townhero),.listpage section{padding-block:clamp(30px,4.5vw,56px)}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);margin-top:20px}.say p{font-size:17px;max-width:58ch;margin-bottom:12px}
-.townpage .tonight{background:#12343a;margin-top:14px}.tonight .big{font-size:clamp(23px,2.6vw,30px);font-weight:600;line-height:1.2;max-width:26ch}
+.tonight .week{margin-top:18px;font-size:17px}.townpage .tonight{background:#12343a;margin-top:14px}.tonight .big{font-size:clamp(23px,2.6vw,30px);font-weight:600;line-height:1.2;max-width:26ch}
 .townpage .months ol{margin-top:26px}.townpage .months div{height:120px}.months abbr{text-decoration:none;display:block}.months small{font-size:13px;font-weight:400;color:var(--soft)}
 .towns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:0 32px;margin:18px 0 28px}.towns.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 .towns li{border-top:1px solid var(--line);padding:9px 0 11px}.towns a{display:block;font-size:17px;font-weight:600;padding:3px 0}.towns small{font-size:14px;color:var(--soft)}
